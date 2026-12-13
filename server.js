@@ -14,8 +14,16 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { createDatabase } = require('./lib/db');
-const { createEmailSender } = require('./lib/email');
+// Works both with the normal lib/ + public/ folders and with all files
+// uploaded flat into the repository root (db.js, email.js, index.html...).
+function requireEither(folderPath, flatPath) {
+  try { return require(folderPath); } catch (e) {
+    if (e && e.code === 'MODULE_NOT_FOUND') return require(flatPath);
+    throw e;
+  }
+}
+const { createDatabase } = requireEither('./lib/db', './db');
+const { createEmailSender } = requireEither('./lib/email', './email');
 const { WebSocketServer } = require('ws');
 
 // ---------- tiny .env loader (no dependency) ----------
@@ -556,7 +564,9 @@ async function handleApi(req, res, url) {
 }
 
 // ---------- static files ----------
-const PUBLIC_DIR = path.join(__dirname, 'public');
+const PUBLIC_DIR = fs.existsSync(path.join(__dirname, 'public', 'index.html'))
+  ? path.join(__dirname, 'public')
+  : __dirname;
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.json': 'application/json',
