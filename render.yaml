@@ -1,0 +1,50 @@
+# Kotha21 on Render (free tier).
+# In Render: New + -> Blueprint -> connect this repository. Render reads
+# this file, creates the free web service, and asks you for the secret
+# values marked "sync: false" (DATABASE_URL, BREVO_API_KEY, MAIL_FROM, ADMIN_EMAIL).
+# Free services sleep after ~15 minutes idle and have NO persistent disk,
+# which is why the database and email live in external free services.
+services:
+  - type: web
+    name: kotha21
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: ALLOW_DEV_OTP
+        value: "false"
+      # Brevo HTTPS email API: verify one sender email in Brevo, then OTP
+      # mail can reach real people on the free tier (no domain needed yet).
+      # Resend also works: set EMAIL_PROVIDER=resend + RESEND_API_KEY.
+      - key: EMAIL_PROVIDER
+        value: brevo
+      - key: MAIL_FROM
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      # External Postgres (Neon or Supabase free tier) connection string.
+      - key: DATABASE_URL
+        sync: false
+      # Brevo API key (HTTPS email API; SMTP ports are blocked on Render free).
+      - key: BREVO_API_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      # Your email — this account becomes the admin (shield icon).
+      - key: ADMIN_EMAIL
+        sync: false
+      # Optional TURN for reliable calls on mobile data.
+      - key: TURN_URLS
+        sync: false
+      - key: TURN_USERNAME
+        sync: false
+      - key: TURN_CREDENTIAL
+        sync: false

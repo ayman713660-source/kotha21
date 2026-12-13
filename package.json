@@ -1,0 +1,26 @@
+{
+  "name": "kotha21-server",
+  "version": "1.0.0",
+  "description": "Kotha21 \u2014 WhatsApp-style chat website: real accounts, email OTP (Resend HTTPS API or SMTP), real-time messaging, presence, WebRTC audio/video calls, admin panel. Postgres via DATABASE_URL for Render free tier; SQLite for local dev.",
+  "main": "server.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test/e2e.mjs && node test/render-paths.mjs",
+    "test:render": "node test/render-paths.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.6",
+    "pg": "^8.23.1",
+    "ws": "^8.23.2"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "devDependencies": {
+    "pg-mem": "^3.0.14"
+  }
+}
