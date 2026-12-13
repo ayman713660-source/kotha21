@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kotha21 — From Sylhet to the whole country, talk with ease</title>
+<meta name="description" content="Kotha21 — message and call with ease, from Sylhet to the whole country.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231d6fe0'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ======= AUTH ======= -->
+<section id="authView" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="brand-logo">K</div>
+      <h1>Kotha21</h1>
+      <p class="tagline">From Sylhet to the whole country, talk with ease</p>
+    </div>
+
+    <div id="devNotice" class="dev-notice hidden"></div>
+    <div id="authError" class="error hidden"></div>
+
+    <!-- Sign up -->
+    <form id="signupForm">
+      <div class="row2">
+        <label>First Name
+          <input name="firstName" placeholder="e.g. Kotha" autocomplete="given-name" required>
+        </label>
+        <label>Last Name
+          <input name="lastName" placeholder="e.g. Twenty One" autocomplete="family-name" required>
+        </label>
+      </div>
+      <label>Email
+        <input name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      </label>
+      <label>Phone Number
+        <input name="phone" type="tel" placeholder="+880 1XXX-XXXXXX" autocomplete="tel" required>
+      </label>
+      <label>Password
+        <input name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" required minlength="8">
+      </label>
+      <label class="consent">
+        <input type="checkbox" name="agree" required>
+        <span>I have read and agree to the <a href="#" id="privacyLink1">Privacy Policy</a> and <a href="#" id="termsLink1">Terms</a></span>
+      </label>
+      <button class="btn primary big" type="submit">Sign Up</button>
+      <p class="switch">Already have an account? <a href="#" id="showLogin">Log in</a></p>
+    </form>
+
+    <!-- Log in -->
+    <form id="loginForm" class="hidden">
+      <label>Email
+        <input name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      </label>
+      <label>Password
+        <input name="password" type="password" placeholder="Your password" autocomplete="current-password" required>
+      </label>
+      <button class="btn primary big" type="submit">Log In</button>
+      <p class="switch">New to Kotha21? <a href="#" id="showSignup">Sign up</a></p>
+    </form>
+
+    <!-- Verify OTP -->
+    <form id="verifyForm" class="hidden">
+      <h2>Verify your email</h2>
+      <p class="muted">We sent a 6-digit code to <b id="verifyEmailLabel"></b>.<br>
+      The email comes from <b>Kotha21</b> with the subject “Kotha21 — Verify your email”.</p>
+      <div id="devCodeNotice" class="dev-notice hidden"></div>
+      <div class="otp-boxes" id="otpBoxes">
+        <input inputmode="numeric" autocomplete="one-time-code" maxlength="1">
+        <input inputmode="numeric" maxlength="1">
+        <input inputmode="numeric" maxlength="1">
+        <input inputmode="numeric" maxlength="1">
+        <input inputmode="numeric" maxlength="1">
+        <input inputmode="numeric" maxlength="1">
+      </div>
+      <button class="btn primary big" type="submit">Verify</button>
+      <p class="switch">Did not get the code? <a href="#" id="resendOtp">Resend code</a></p>
+      <p class="switch"><a href="#" id="backToSignup">Back</a></p>
+    </form>
+  </div>
+</section>
+
+<!-- ======= APP ======= -->
+<section id="appView" class="app hidden">
+  <aside id="sidebar" class="sidebar">
+    <header class="side-head">
+      <div class="me">
+        <button id="myAvatarBtn" class="avatar-btn" title="Change profile picture">
+          <span id="myAvatar" class="avatar">K</span>
+        </button>
+        <input type="file" id="avatarInput" accept="image/png,image/jpeg,image/webp" class="hidden">
+        <div class="me-text">
+          <div id="myName" class="me-name">Kotha21</div>
+          <div class="me-sub">From Sylhet to the whole country</div>
+        </div>
+      </div>
+      <div class="head-actions">
+        <select id="qualitySelect" title="Video call quality" aria-label="Video call quality">
+          <option value="720">HD 720p</option>
+          <option value="1080">Full HD 1080p</option>
+        </select>
+        <button id="logoutBtn" class="icon-btn" title="Log out" aria-label="Log out">⎋</button>
+      </div>
+    </header>
+
+    <div class="search"><input id="searchInput" placeholder="Search people"></div>
+
+    <nav class="tabs">
+      <button data-tab="chats" class="tab active">Chats</button>
+      <button data-tab="status" class="tab">Status</button>
+      <button data-tab="calls" class="tab">Calls</button>
+    </nav>
+
+    <div id="tabChats" class="tab-panel">
+      <div id="userList" class="user-list"></div>
+    </div>
+    <div id="tabStatus" class="tab-panel hidden">
+      <form id="statusForm" class="status-form">
+        <input id="statusInput" placeholder="Write a status…" maxlength="280">
+        <button class="btn primary" type="submit">Post</button>
+      </form>
+      <div id="statusList"></div>
+    </div>
+    <div id="tabCalls" class="tab-panel hidden">
+      <div id="callList"></div>
+    </div>
+
+    <footer class="side-foot">
+      <span class="foot-brand">Kotha21</span>
+      <button id="shieldBtn" class="shield-btn hidden" title="" aria-label="Open panel">🛡</button>
+    </footer>
+  </aside>
+
+  <main id="chatPane" class="chat-pane">
+    <div id="emptyChat" class="empty-chat">
+      <div class="brand-logo big-logo">K</div>
+      <h2>Kotha21</h2>
+      <p>From Sylhet to the whole country, talk with ease.<br>Choose a person on the left to start talking.</p>
+    </div>
+
+    <div id="activeChat" class="active-chat hidden">
+      <header class="chat-head">
+        <button id="backBtn" class="icon-btn back-btn" aria-label="Back">←</button>
+        <span id="peerAvatar" class="avatar">?</span>
+        <div class="peer-text">
+          <div id="peerName" class="peer-name"></div>
+          <div id="peerPresence" class="peer-presence"></div>
+        </div>
+        <div class="head-actions">
+          <button id="audioCallBtn" class="icon-btn" title="Audio call" aria-label="Audio call">📞</button>
+          <button id="videoCallBtn" class="icon-btn" title="Video call" aria-label="Video call">🎥</button>
+        </div>
+      </header>
+
+      <div id="messages" class="messages"></div>
+
+      <div id="emojiPicker" class="emoji-picker hidden"></div>
+      <form id="composer" class="composer">
+        <button type="button" id="emojiBtn" class="icon-btn" aria-label="Emoji">😊</button>
+        <input id="messageInput" placeholder="Type a message" autocomplete="off">
+        <button class="btn primary send-btn" type="submit" aria-label="Send">➤</button>
+      </form>
+    </div>
+  </main>
+</section>
+
+<!-- ======= CALL OVERLAY ======= -->
+<section id="callOverlay" class="call-overlay hidden">
+  <video id="remoteVideo" autoplay playsinline></video>
+  <video id="localVideo" autoplay playsinline muted></video>
+  <div id="callAvatarWrap" class="call-avatar-wrap">
+    <span id="callAvatar" class="avatar huge">?</span>
+    <div id="callName" class="call-name"></div>
+    <div id="callState" class="call-state">Calling…</div>
+    <div id="callTimer" class="call-timer hidden">00:00</div>
+  </div>
+  <div class="call-controls">
+    <button id="muteBtn" class="call-btn" title="Mute">🎤</button>
+    <button id="cameraBtn" class="call-btn" title="Camera on/off">📷</button>
+    <select id="callQualitySelect" title="Video quality" aria-label="Video quality">
+      <option value="720">HD 720p</option>
+      <option value="1080">Full HD 1080p</option>
+    </select>
+    <button id="endCallBtn" class="call-btn end" title="End call">📞</button>
+  </div>
+</section>
+
+<!-- Incoming call -->
+<section id="incomingCall" class="modal hidden">
+  <div class="modal-card center">
+    <span id="incomingAvatar" class="avatar huge">?</span>
+    <h2 id="incomingName"></h2>
+    <p id="incomingKind" class="muted"></p>
+    <div class="row-actions">
+      <button id="rejectCallBtn" class="btn danger">Reject</button>
+      <button id="acceptCallBtn" class="btn primary">Accept</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ADMIN ======= -->
+<section id="adminView" class="modal hidden">
+  <div class="modal-card wide">
+    <header class="modal-head">
+      <h2>Admin Panel</h2>
+      <button id="closeAdminBtn" class="icon-btn" aria-label="Close">✕</button>
+    </header>
+    <div id="adminStats" class="admin-stats"></div>
+    <h3>Users</h3>
+    <div id="adminUsers" class="admin-list"></div>
+    <h3>All conversations</h3>
+    <div id="adminConversations" class="admin-list"></div>
+    <div id="adminMessages" class="admin-messages hidden"></div>
+  </div>
+</section>
+
+<!-- ======= PRIVACY / TERMS ======= -->
+<section id="privacyModal" class="modal hidden">
+  <div class="modal-card wide">
+    <header class="modal-head"><h2>Privacy Policy</h2><button class="icon-btn close-modal" aria-label="Close">✕</button></header>
+    <div class="policy">
+      <p><b>Kotha21</b> — From Sylhet to the whole country, talk with ease.</p>
+      <h3>1. What we collect</h3>
+      <p>When you sign up we collect your first name, last name, email address, phone number and profile picture. We store the messages, statuses and call records you create so the service can work.</p>
+      <h3>2. Moderation and safety</h3>
+      <p>For moderation and safety, an admin can view chats and manage accounts, for example to act on abuse reports or disable accounts that break the rules.</p>
+      <h3>3. Email verification</h3>
+      <p>We send a 6-digit verification code to your email address to confirm it belongs to you. We do not verify your phone number.</p>
+      <h3>4. Presence</h3>
+      <p>Other users can see whether you are online and when you were last seen.</p>
+      <h3>5. Your choices</h3>
+      <p>You can change your profile picture at any time. To delete your account and data, contact the site admin.</p>
+    </div>
+  </div>
+</section>
+
+<section id="termsModal" class="modal hidden">
+  <div class="modal-card wide">
+    <header class="modal-head"><h2>Terms</h2><button class="icon-btn close-modal" aria-label="Close">✕</button></header>
+    <div class="policy">
+      <p>By using Kotha21 you agree to use it lawfully and respectfully. Do not harass other people, do not send spam, and do not share content that breaks the law. Accounts that break these rules may be disabled. The service is provided as-is, without guarantees.</p>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>
